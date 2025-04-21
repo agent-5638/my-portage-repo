@@ -592,4 +592,5 @@ dosbin cgroup2_find_path
 dosbin _cgroup2_find_path
 dobin gsh
 dobin gah
+python_foreach_impl python_doscript format_for_16x2_display
 }
