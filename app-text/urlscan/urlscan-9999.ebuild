@@ -4,7 +4,7 @@ EAPI=7
 
 LICENSE="GPL-2"
 PYTHON_COMPAT=( python3_{6,7,8,9,10,11,12,13} )
-
+DISTUTILS_USE_PEP517="setuptools"
 inherit git-r3 distutils-r1
 
 DESCRIPTION="choose and open url similar to urlview"
