@@ -6,6 +6,7 @@ EAPI=7
 
 PYTHON_COMPAT=( python3_{6,7,8,9,10,11,12,13} )
 inherit git-r3 distutils-r1
+DISTUTILS_USE_PEP517="setuptools"
 EGIT_REPO_URI="${CODEDIR}/${PN} https://github.com/alexander-n8hgeg5e/${PN}.git"
 
 DESCRIPTION="python tools"
