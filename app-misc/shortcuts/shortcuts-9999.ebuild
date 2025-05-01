@@ -3,6 +3,7 @@
 
 EAPI=7
 PYTHON_COMPAT=( python3_{6,7,8,9,10,11,12,13} )
+DISTUTILS_USE_PEP517="setuptools"
 inherit git-r3 python-r1 scons-utils toolchain-funcs
 DESCRIPTION="shortcuts"
 HOMEPAGE=""
