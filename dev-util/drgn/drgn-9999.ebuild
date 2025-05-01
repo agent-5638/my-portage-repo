@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{10,11,12,13} )
+DISTUTILS_USE_PEP517="setuptools"
 EGIT_REPO_URI="${CODEDIR}/${PN} ${MYGITHUB_URIBASE}${PN}.git"
 inherit git-r3 distutils-r1
 
