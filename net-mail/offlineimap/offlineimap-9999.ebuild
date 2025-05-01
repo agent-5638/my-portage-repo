@@ -3,8 +3,8 @@
 
 EAPI=7
 
-DISTUTILS_USE_SETUPTOOLS=no
 PYTHON_COMPAT=( python3_{8,9,10,11,12,13} )
+DISTUTILS_USE_PEP517="no"
 PYTHON_REQ_USE="sqlite,ssl?"
 
 inherit distutils-r1 git-r3
