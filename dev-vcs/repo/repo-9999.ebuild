@@ -12,8 +12,6 @@ HOMEPAGE="https://gerrit.googlesource.com/git-repo"
 
 LICENSE="Apache-2.0"
 
-inherit python-r1
-
 EGIT_REPO_URI="${CODEDIR}""/$PN https://github.com/alexander-n8hgeg5e/${PN}.git"
 #EGIT_BRANCH='localfix'
 
