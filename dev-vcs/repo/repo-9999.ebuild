@@ -3,7 +3,7 @@
 
 EAPI="7"
 
-PYTHON_COMPAT=( python{2_7,3_{6,7,8,9,10,11}} )
+PYTHON_COMPAT=( python{2_7,3_{6,7,8,9,10,11,12,13}} )
 
 inherit python-r1 git-r3
 
