@@ -594,5 +594,8 @@ dosbin _cgroup2_find_path
 dobin gsh
 dobin gah
 dobin get_unmounted_ceph
+dobin lb0
+dobin simul-bluetooth-output
+dobin audio-highpass
 python_foreach_impl python_doscript format_for_16x2_display
 }
