@@ -57,6 +57,7 @@ src_install() {
 	dodoc TODO
 	dodir /usr/share/st/terminfo
 	tic -sx -o "${ED}/usr/share/st/terminfo" st.info || die
+	dosym /usr/share/st/terminfo/s/st-256color /etc/terminfo/s/st-256color
 
 	newenvd - 51st-terminfo <<-EOF
 		TERMINFO_DIRS="${EPREFIX}/usr/share/st/terminfo"
