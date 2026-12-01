@@ -25,6 +25,9 @@ DEPEND="
     x11-libs/libXext
 "
 
+BDEPEND="sys-libs/ncurses"
+RDEPEND+=" !x11-terms/st-terminfo"
+
 src_prepare() {
 	default
 
@@ -52,8 +55,14 @@ src_install() {
 	emake DESTDIR="${D}" PREFIX="${EPREFIX}"/usr install
 
 	dodoc TODO
-	mkdir -p ${ED}usr/share/terminfo/s
-	tic -sx -o ${ED}usr/share/terminfo/s st.info
+	dodir /usr/share/st/terminfo
+	tic -sx -o "${ED}/usr/share/st/terminfo" st.info || die
+	dosym /usr/share/st/terminfo/s/st-256color /etc/terminfo/s/st-256color
+
+	newenvd - 51st-terminfo <<-EOF
+		TERMINFO_DIRS="${EPREFIX}/usr/share/st/terminfo"
+		COLON_SEPARATED="TERMINFO_DIRS"
+	EOF
 
 	make_desktop_entry ${PN} simpleterm utilities-terminal 'System;TerminalEmulator;' ''
 

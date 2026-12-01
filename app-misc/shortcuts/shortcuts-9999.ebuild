@@ -12,7 +12,7 @@ EGIT_REPO_URI="${CODEDIR}/${PN} https://github.com/alexander-n8hgeg5e/${PN}.git"
 LICENSE=""
 SLOT="0"
 KEYWORDS="~*"
-IUSE="rind neovim github pyopen X +serial"
+IUSE="rind neovim github pyopen X +serial qr"
 
 RDEPEND="dev-python/pexpect[${PYTHON_USEDEP}]
 			dev-python/pylib[${PYTHON_USEDEP}]
@@ -560,7 +560,9 @@ dobin power_light0_on
 dobin power_light1_off
 dobin power_light1_on
 dobin luksFormat
-dobin qr
+if use qr;then
+	dobin qr
+fi
 dobin qrd
 dobin sX
 dobin watch_node_top
