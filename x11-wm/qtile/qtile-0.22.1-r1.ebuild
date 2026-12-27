@@ -3,8 +3,10 @@
 
 EAPI=8
 
+DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{9..11} )
+PYTHON_REQ_USE="readline"
+PYTHON_COMPAT=( python3_{9..13} )
 
 inherit distutils-r1 virtualx
 
@@ -25,7 +27,6 @@ IUSE="pulseaudio wayland"
 
 # See bug #895722 and https://github.com/qtile/qtile/pull/3985 regarding
 # pywlroots-0.15 dep.
-PYTHON_REQ_USE="readline"
 RDEPEND="
 	>=dev-python/cairocffi-0.9.0[${PYTHON_USEDEP}]
 	>=dev-python/cffi-1.1.0[${PYTHON_USEDEP}]
@@ -37,14 +38,14 @@ RDEPEND="
 	x11-libs/libnotify[introspection]
 	x11-libs/pango
 	pulseaudio? (
-		media-sound/pulseaudio
+		media-libs/libpulse
 	)
 	wayland? (
 		=dev-python/pywlroots-0.15*[${PYTHON_USEDEP}]
 	)
 "
 BDEPEND="
-	dev-python/setuptools_scm[${PYTHON_USEDEP}]
+	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	test? (
 		media-gfx/imagemagick[X]
 		x11-base/xorg-server[xephyr]
