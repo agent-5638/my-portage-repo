@@ -1,7 +1,7 @@
 # Copyright 1999-2019 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 inherit cmake xdg-utils
 
@@ -71,7 +71,7 @@ src_prepare() {
 	# add eclass to bash filetypes
 	sed -e 's|*.ebuild|*.ebuild,*.eclass|' -i runtime/filetype.vim || die
 
-	cmake-utils_src_prepare
+	cmake_src_prepare
 }
 
 src_configure() {
@@ -79,16 +79,11 @@ src_configure() {
 		-DFEAT_TUI=$(usex tui)
 		-DPREFER_LUA=$(usex luajit no yes)
 	)
-	cmake-utils_src_configure
-}
-
-src_compile(){
-	echo ">$CATEGORY/$PF" > neovim.package.mask
-	default_src_compile
+	cmake_src_configure
 }
 
 src_install() {
-	cmake-utils_src_install
+	cmake_src_install
 
 	# install a default configuration file
 	insinto /etc/vim
@@ -98,8 +93,9 @@ src_install() {
 	if use nvimpager; then
 		dosym ../share/nvim/runtime/macros/less.sh /usr/bin/nvimpager
 	fi
+	echo ">$CATEGORY/$PF" > "${T}/neovim.package.mask" || die
 	insinto /etc/portage/package.mask
-	newins neovim.package.mask neovim_mask_not_my
+	newins "${T}/neovim.package.mask" neovim_mask_not_my
 }
 
 pkg_postinst() {
