@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{6,7,8,9,10,11,12} )
+PYTHON_COMPAT=( python3_{6,7,8,9,10,11,12,13,14} )
 inherit git-r3 python-r1
 DESCRIPTION="rind"
 HOMEPAGE="https://github.com/alexander-n8hgeg5e/rind"
@@ -11,11 +11,8 @@ EGIT_REPO_URI="${CODEDIR}/${PN} https://github.com/alexander-n8hgeg5e/${PN}.git"
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS=""
-IUSE=""
-
-DEPEND=""
-RDEPEND="${DEPEND}"
-
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+RDEPEND="${PYTHON_DEPS}"
 
 src_install(){
 	python_foreach_impl python_doscript rind
